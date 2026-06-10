@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>combined_specifications.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="master-specification-report-b2b-multi-tenant-sar-generator-saas">Master Specification Report: B2B Multi-Tenant SAR Generator SaaS</h1>
+<p>This report serves as the master specification blueprint for the B2B Multi-Tenant Suspicious Activity Report (SAR) Generator SaaS. It outlines the platform's operational flow, regulatory compliance suggestions, dashboard features, local testing simulator, and the two-phase implementation roadmap.</p>
+<hr>
+<h2 id="1-tcs-benchmarks--rbi-compliance-strategy">1. TCS Benchmarks &amp; RBI Compliance Strategy</h2>
+<p>To ensure compliance with the Reserve Bank of India (RBI) and the Digital Personal Data Protection (DPDP) Act, our architecture incorporates several key compliance strategies matching major banking systems like TCS:</p>
+<ul>
+<li><strong>Data Localization (Sovereignty)</strong>: Under the RBI’s data localization directive, all transaction data and logs must reside in systems physically located inside India. By supporting whitelisted private connections to the bank's own internal private LLM model (running inside their local cloud/VPC in India, such as AWS Mumbai or Azure Pune), we ensure zero customer or regulatory data ever crosses India's borders.</li>
+<li><strong>Explainable &amp; Traceable AI (Avoiding the &quot;Black Box&quot;)</strong>: The RBI mandates that AI decisions (such as automated SAR generation) must be transparent and fully auditable. Our platform's two-stage RAG retrieves and highlights the exact compliance policy citations used to generate the report, producing an immutable audit log of compliance officer edits and approvals ready for regulatory inspection.</li>
+<li><strong>How We Beat TCS</strong>:
+<ul>
+<li><em>Dynamic Self-Service Mapping</em>: TCS requires weeks of custom database engineering to connect a bank's ledger format. We provide an instant <strong>Dynamic Schema Mapper</strong> in our portal where the client's developer registers their JSON keys in minutes.</li>
+<li><em>Model &amp; Database Independence</em>: TCS locks banks into their proprietary BaNCS ecosystem. Our abstract interfaces allow banks to swap their vector database (ChromaDB to Qdrant) or LLM (Groq to their local private Llama instance) with a single toggle in the Client Portal.</li>
+<li><em>Lower Total Cost of Ownership (TCO)</em>: We use a two-stage RAG search (Hybrid + Cross-Encoder re-ranking) to filter out policy noise, reducing token load by 90% and enabling banks to run on much cheaper internal server hardware.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="2-the-complete-end-to-end-operational-flow">2. The Complete End-to-End Operational Flow</h2>
+<h3 id="phase-1-onboarding-physical-verification--configuration">Phase 1: Onboarding, Physical Verification &amp; Configuration</h3>
+<ol>
+<li><strong>Signup</strong>: A bank's admin signs up on our <strong>Client Portal</strong> with basic corporate info. The status is set to <code>PENDING_VERIFICATION</code>, locking all settings and API endpoints.</li>
+<li><strong>SaaS Admin Verification</strong>: You log into the <strong>SaaS Super Admin Dashboard</strong>, review their corporate registration details, and click <strong>Approve</strong>.</li>
+<li><strong>Activation</strong>: The backend updates their status to <code>ACTIVE</code> in PostgreSQL, generates their unique <code>X-API-Key</code> and <code>X-Tenant-ID</code>, and creates an isolated ChromaDB collection: <code>tenant_{tenant_id}_rules</code>.</li>
+<li><strong>Workspace Config</strong>: The client logs in, inputs their webhook callback URL, registers their custom JSON schema mapping, and uploads their compliance manual (which is embedded <em>strictly</em> into their isolated collection).</li>
+<li><strong>Security Handshake (IP Whitelisting &amp; Private LLM)</strong>:
+<ul>
+<li><strong>Optional IP Whitelisting</strong>: The client can optionally register their server's IP address (e.g. <code>52.66.12.34</code>). If left blank, the IP security gate remains inactive (ideal for development/testing), validating only the API key. If filled, requests must come from that IP.</li>
+<li><strong>Private LLM</strong>: If they choose &quot;Private LLM&quot;, they input their private model URL and access token (generated by their IT department), and configure their firewall to whitelist our SaaS server's IP.</li>
+</ul>
+</li>
+</ol>
+<h3 id="phase-2-ingestion--analysis-pipeline-headless-api">Phase 2: Ingestion &amp; Analysis Pipeline (Headless API)</h3>
+<ol start="6">
+<li><strong>Alert Ingestion</strong>: The bank's TMS (or our local <code>test_ingest.py</code> running on the backend during testing) POSTs a transaction payload to <code>POST /api/v1/alerts/ingest</code> carrying their <code>X-Tenant-ID</code> and <code>X-API-Key</code>.</li>
+<li><strong>Security Gate</strong>: Our server verifies that the API key is valid. If a whitelisted IP is configured in PostgreSQL, it also checks that the incoming request's IP (via <code>X-Forwarded-For</code> proxy headers) matches.</li>
+<li><strong>PII Masking</strong>: The server pulls their schema map, strips sensitive data, maps it to mock tokens (e.g. <code>User_99281</code>), and holds the mapping securely in a temporary database/cache.</li>
+<li><strong>Isolated Search</strong>: The server searches <strong>only</strong> the vector collection dedicated to that tenant (<code>tenant_{tenant_id}_rules</code>), retrieving their specific compliance guidelines.</li>
+<li><strong>Inference Query</strong>: The guidelines and transaction logs are formatted into a prompt and sent to the selected LLM (using their private token and whitelisted connection if they chose &quot;Private LLM&quot;). The LLM generates the draft report in sub-seconds.</li>
+<li><strong>Review Queue Queueing</strong>: The draft report is placed in the Client Portal's officer review queue.</li>
+</ol>
+<h3 id="phase-3-review--webhook-callback-return-path">Phase 3: Review &amp; Webhook Callback (Return Path)</h3>
+<ol start="12">
+<li><strong>Review</strong>: The bank's compliance officer reviews the draft in their queue, edits the text, and clicks <strong>Approve &amp; Send</strong>.</li>
+<li><strong>PII Re-hydration</strong>: The server retrieves the token mappings from the local database, re-hydrates the PII (customer names, account numbers), and compiles the final report PDF.</li>
+<li><strong>Webhook Callback</strong>: The server signs the report (PDF Base64 + Markdown text) using a SHA256 HMAC and POSTs it to the bank's configured webhook callback server.</li>
+<li><strong>Downstream Logging</strong>: The bank's server verifies the signature and handles downstream submission. Our server logs token usage and response latency in PostgreSQL (if &quot;SaaS Managed&quot; was selected, billing metrics are updated).</li>
+</ol>
+<hr>
+<h2 id="3-proposed-dashboard-features">3. Proposed Dashboard Features</h2>
+<h3 id="a-client-bankbroker-portal-client-portal">A. Client Bank/Broker Portal (Client Portal)</h3>
+<ul>
+<li><strong>Verification Landing Page</strong>: Renders a status card displaying their application status (<code>PENDING_VERIFICATION</code>, <code>ACTIVE</code>, or <code>REJECTED</code>).</li>
+<li><strong>Developer Settings Panel (Post-Approval)</strong>:
+<ul>
+<li><strong>Credential Manager</strong>: View and copy the secure <code>X-API-Key</code> and <code>X-Tenant-ID</code>.</li>
+<li><strong>Network Rules Manager</strong>: Optional input fields to whitelist sending server IP addresses (deactivated when empty).</li>
+<li><strong>Dynamic Schema Mapper</strong>: Self-service interface where their developers map their custom payload keys (PII fields, identifiers, metrics, and transaction behaviors). Includes <strong>Standard Pre-built Templates</strong> (e.g., &quot;Standard Retail Bank Alert Schema&quot; or &quot;SEBI Trading Ledger Schema&quot;).</li>
+<li><strong>LLM Connection Settings</strong>: Select either &quot;SaaS Managed LLM&quot; (uses our Groq API) or &quot;Private LLM&quot; (enables fields to configure their private URL, authorization headers, and firewall rules).</li>
+<li><strong>Callback Settings</strong>: Register their callback endpoint and retrieve their <code>X-SaaS-Signature</code> shared secret.</li>
+</ul>
+</li>
+<li><strong>Compliance Handbook Manager (Post-Approval)</strong>:
+<ul>
+<li>Drag-and-drop manual uploader (.txt / .pdf).</li>
+<li><strong>Interactive Policy Chunk Viewer</strong>: Allows client admins to search, review, and toggle (enable/disable) individual text chunks currently indexed in their collection without re-uploading the manual.</li>
+</ul>
+</li>
+<li><strong>Review Queue (Officer Panel - Post-Approval)</strong>:
+<ul>
+<li>Inbox listing pending transaction alert alerts.</li>
+<li><strong>Split-Screen Workspace</strong>: Displays the transaction history and flagged triggers on the left, the matched regulatory rules in the middle, and the AI-generated SAR draft on the right.</li>
+<li><strong>Approval Panel</strong>: Allows officers to edit the report, preview the re-hydrated PDF, and click &quot;Approve &amp; Send&quot; to trigger the webhook callback.</li>
+</ul>
+</li>
+<li><strong>Usage &amp; Billing Panel (Post-Approval)</strong>:
+<ul>
+<li><strong>Service Tracker</strong>: Shows totals of alerts processed, drafts approved, and false positives cleared.</li>
+<li><strong>Billing Details</strong>: Shows token metrics and invoices (visible only when using the &quot;SaaS Managed LLM&quot; option; hidden when using &quot;Private LLM&quot;).</li>
+<li><strong>Regulatory Audit Exporter</strong>: Button to download a signed ZIP folder containing the entire audit package (original transaction, masking log, matched policy chunks, re-ranking scores, and officer edits) for RBI inspectors.</li>
+</ul>
+</li>
+</ul>
+<h3 id="b-saas-super-admin-dashboard-our-console">B. SaaS Super Admin Dashboard (Our Console)</h3>
+<ul>
+<li><strong>Verification Queue (Manual Onboarding)</strong>:
+<ul>
+<li>Table of pending applications (<code>PENDING_VERIFICATION</code>) with registry information.</li>
+<li><strong>Approve / Reject Toggles</strong>: Approve generates keys and provisions isolated collections.</li>
+</ul>
+</li>
+<li><strong>Customer Management Directory</strong>:
+<ul>
+<li>List of all active, suspended, or rejected client institutions.</li>
+<li><strong>Controls</strong>: Instantly <strong>Suspend</strong> client API keys, <strong>Delete</strong> accounts (purges their PostgreSQL metadata and deletes their vector database collections), and customize Rate Limits (Requests Per Minute).</li>
+</ul>
+</li>
+<li><strong>Global Telemetry Insights</strong>:
+<ul>
+<li>Real-time charts showing platform-wide traffic (API call volumes), success/error rates, and average latency distribution (breakdown of masking speed vs. RAG query speed vs. LLM inference speed).</li>
+<li><strong>Groq API Expense Auditor</strong>: Tracks total tokens consumed globally to calculate hosting/inference costs.</li>
+</ul>
+</li>
+<li><strong>Security &amp; Masking Sandbox</strong>:
+<ul>
+<li>Interactive console where you can input mock transaction JSON payloads and verify that the backend's masking logic strips and maps mock PII.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="4-local-simulation--verification-setup-testing">4. Local Simulation &amp; Verification Setup (Testing)</h2>
+<p>To verify the endpoints locally without cloud deployment, we will build a local Ingestion and Callback Simulator:</p>
+<ul>
+<li><strong><code>alert_payload.json</code></strong>: A local file in our backend workspace where developers paste mock transaction payloads.</li>
+<li><strong><code>test_ingest.py</code></strong>: A CLI script that reads the payload, queries PostgreSQL to fetch the client's API key, injects <code>X-Forwarded-For: 52.66.12.34</code> in the headers (simulating a request from the client's server IP), and sends a REST POST request to Uvicorn.</li>
+<li><strong><code>test_callback_server.py</code></strong>: A simulator running on port 9000 that listens on <code>/safebank/callback</code> and <code>/angelone/callback</code>, printing reports and verifying signatures in the console.</li>
+<li><strong>Cleanup</strong>: These testing files are fully isolated and can be deleted from the workspace once the actual production servers connect.</li>
+</ul>
+<hr>
+<h2 id="5-finalized-implementation-order">5. Finalized Implementation Order</h2>
+<h3 id="phase-1-frontend--backend-foundation-what-we-will-build-first">Phase 1: Frontend &amp; Backend Foundation (What We Will Build First)</h3>
+<ol>
+<li><strong>Relational Database Design</strong>: Set up PostgreSQL models using SQLAlchemy for Tenants, Users, Ingestion Schemas, API Logs, and Audit Logs (including <code>whitelisted_ips</code> column).</li>
+<li><strong>Authentication &amp; Ingestion APIs</strong>: Implement FastAPI endpoints for sign-up, JWT-based user login, token-based API key and IP whitelisting checks, custom schema registration, and webhook callback URL configuration.</li>
+<li><strong>Admin Verification Dashboard</strong>: Build the SaaS Super Admin Panel with the pending verification queue, manual approval controls, and customer suspension toggles.</li>
+<li><strong>Developer &amp; Settings Views</strong>: Build the Client Portal developer settings view, including the whitelisted IP forms, interactive JSON schema mapper, and LLM configuration panels.</li>
+<li><strong>Backend Local Ingestion Simulator</strong>: Create <code>alert_payload.json</code> and the <code>test_ingest.py</code> terminal script to test dynamic parsing and database entry insertion directly, matching the whitelisted IP checks.</li>
+</ol>
+<h3 id="phase-2-rag-pipeline--ai-orchestration-what-we-will-build-second">Phase 2: RAG Pipeline &amp; AI Orchestration (What We Will Build Second)</h3>
+<ol start="6">
+<li><strong>PII Masking Module</strong>: Build the dynamic masking engine to scrub sensitive keys based on the tenant's schema map.</li>
+<li><strong>Isolated Vector Ingestion</strong>: Implement the <code>VectorStoreInterface</code> (ChromaDB) to partition document storage per tenant ID.</li>
+<li><strong>Abstract LLM Gateway</strong>: Build the <code>LLMInterface</code> supporting the Groq API provider and the Private LLM API whitelisted endpoint provider.</li>
+<li><strong>Re-ranking &amp; Narrative Generation</strong>: Set up the Hybrid Search + Cross-Encoder re-ranking pipeline to generate citation-grounded drafts.</li>
+<li><strong>Callback Delivery &amp; PDF Rendering</strong>: Write the webhook callback delivery system to sign and POST completed, re-hydrated reports to the client's server.</li>
+</ol>
+
+</body>
+</html>

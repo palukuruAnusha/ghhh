@@ -1,0 +1,92 @@
+Created At: 2026-06-10T04:30:41Z
+Completed At: 2026-06-10T04:30:42Z
+File Path: `file:///c:/Users/nkk77/Desktop/sar-rag/frontend/src/components/sections/HeroSection.jsx`
+Total Lines: 440
+Total Bytes: 17510
+Showing lines 1 to 440
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useState, useEffect } from 'react';
+2: 
+3: /* ─── SAR Report Dataset — 5 realistic compliance reports ──── */
+4: const CARDS = [
+5:   {
+6:     id: 'SAR-2026-0883',
+7:     org: 'Angel One Ltd.',
+8:     date: '09 Jun 2026',
+9:     status: 'PENDING REVIEW',
+10:     statusColor: '#d97706',
+11:     accentRgb: '217,119,6',
+12:     bgColor: '#fffbf7',
+13:     narrative: 'Multiple intraday sell orders in thinly traded securities, coordinated across 3 accounts within 90 minutes.',
+14:     regulations: [
+15:       { name: 'SEBI — Insider Trading Regs', score: 0.94 },
+16:       { name: 'PMLA — Layering Pattern',     score: 0.89 },
+17:     ],
+18:   },
+19:   {
+20:     id: 'SAR-2026-0882',
+21:     org: 'Ujjivan SFB',
+22:     date: '09 Jun 2026',
+23:     status: 'FILED',
+24:     statusColor: '#16a34a',
+25:     accentRgb: '22,163,74',
+26:     bgColor: '#f7fff9',
+27:     narrative: 'Seven cash deposits, each ₹49,000, by the same individual across three branches in 48 hours.',
+28:     regulations: [
+29:       { name: 'PMLA — Smurfing Pattern',    score: 0.98 },
+30:       { name: 'RBI KYC — STR Filing Rules', score: 0.91 },
+31:     ],
+32:   },
+33:   {
+34:     id: 'SAR-2026-0881',
+35:     org: 'SafeBank Ltd.',
+36:     date: '08 Jun 2026',
+37:     status: 'DELIVERED',
+38:     statusColor: '#2563eb',
+39:     accentRgb: '37,99,235',
+40:     bgColor: '#f7f9ff',
+41:     narrative: 'Three identical transfers in 72 hours, each just below ₹10 lakh — a structuring pattern regulators specifically watch for.',
+42:     regulations: [
+4
+<truncated 16059 bytes>
+row */}
+402:           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginTop: '2rem', animation: 'fade-up .5s .22s ease both' }}>
+403:             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+404:               <div style={{ display: 'flex' }}>
+405:                 {['#6B1D2F', '#9B2D46', '#5C1828'].map((c, i) => (
+406:                   <div key={i} style={{ width: 22, height: 22, borderRadius: '50%', background: c, border: '2px solid var(--paper)', marginLeft: i > 0 ? '-7px' : 0 }} />
+407:                 ))}
+408:               </div>
+409:               <span style={{ fontSize: '.8125rem', color: 'var(--ink-3)' }}>
+410:                 Trusted by <strong style={{ color: 'var(--ink-2)', fontWeight: 600 }}>12+ institutions</strong>
+411:               </span>
+412:             </div>
+413:             <div style={{ width: 1, height: 14, background: 'var(--ink-a12)' }} />
+414:             <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+415:               {[...Array(5)].map((_, i) => (
+416:                 <svg key={i} width="10" height="10" viewBox="0 0 24 24" fill="var(--ink)" style={{ opacity: .65 }}>
+417:                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+418:                 </svg>
+419:               ))}
+420:               <span style={{ fontSize: '.75rem', color: 'var(--ink-3)', marginLeft: '3px' }}>4.9/5</span>
+421:             </div>
+422:           </div>
+423:         </div>
+424: 
+425:         {/* RIGHT — Card stack, with badges anchored to card corners */}
+426:         <div
+427:           className="hero-right"
+428:           style={{ animation: 'fade-up .55s .18s ease both' }}
+429:         >
+430:           <div className="hero-shadow" />
+431:           <CardDeck />
+432:         </div>
+433: 
+434:       </div>
+435: 
+436:       <Ticker />
+437:     </section>
+438:   );
+439: }
+440: 
+The above content shows the entire, complete file contents of the requested file.
